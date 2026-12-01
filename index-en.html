@@ -210,7 +210,7 @@
             <label>Return date<input type="date" name="end" required></label>
             <label>Pickup location<select name="place" required><option>Nea Zichni, Serres</option><option>Thessaloniki Macedonia Airport</option><option>Kavala Port</option></select></label>
           </div>
-          <p id="minimum-rental-note" aria-live="polite" style="color:#e5c16b;font-size:13px;margin:0 0 12px;">Select a vehicle to see the minimum rental period.</p><button type="submit" class="quote-submit">REQUEST A QUOTE VIA WHATSAPP</button>
+          <button type="submit" class="quote-submit">REQUEST A QUOTE VIA WHATSAPP</button>
           <p class="quote-note">Quote request, not a confirmed booking. Final price and availability are confirmed upon contact.</p>
         </form>
       </div>
@@ -229,7 +229,7 @@
           <div class="spec"><span class="ico">⚙</span>AUTOMATIC</div>
           <div class="spec"><span class="ico">⛽</span>PETROL</div>
           
-<a class="more" href="#contact">FROM 35€</a><p style="text-align:center;color:#e5c16b;font-size:13px;line-height:1.5;margin-top:10px;">Minimum rental: 5 days</p>
+<a class="more" href="#contact">FROM 35€</a>
         </article>
 
         <article class="card">
@@ -238,7 +238,7 @@
           <div class="spec"><span class="ico">⛽</span>1.600cc</div>
           <div class="spec"><span class="ico">⚙</span>MANUAL</div>
           <div class="spec"><span class="ico">⛽</span>DIESEL</div>
-          <a class="more" href="#contact">FROM 35€</a><p style="text-align:center;color:#e5c16b;font-size:13px;line-height:1.5;margin-top:10px;">Minimum rental: 5 days</p>
+          <a class="more" href="#contact">FROM 35€</a>
         </article>
 
         
@@ -250,7 +250,7 @@
           <div class="spec"><span class="ico">⛽</span>1.200cc</div>
           <div class="spec"><span class="ico">⚙</span>MANUAL</div>
           <div class="spec"><span class="ico">⛽</span>PETROL</div>
-          <a class="more" href="#contact">FROM 10€</a><p style="text-align:center;color:#e5c16b;font-size:13px;line-height:1.5;margin-top:10px;">Minimum rental: 7 days</p>
+          <a class="more" href="#contact">FROM 10€</a>
         </article>
 
 <article class="card">
@@ -259,7 +259,7 @@
           <div class="spec"><span class="ico">⛽</span>1.500cc</div>
           <div class="spec"><span class="ico">⚙</span>AUTOMATIC</div>
           <div class="spec"><span class="ico">⚡</span>HYBRID</div>
-          <a class="more" href="#contact">FROM 25€</a><p style="text-align:center;color:#e5c16b;font-size:13px;line-height:1.5;margin-top:10px;">Minimum rental: 7 days</p>
+          <a class="more" href="#contact">FROM 25€</a>
         </article>
 
 
@@ -274,7 +274,7 @@
           <div class="spec"><span class="ico">⛽</span>900cc</div>
           <div class="spec"><span class="ico">⚙</span>MANUAL</div>
           <div class="spec"><span class="ico">⛽</span>PETROL</div>
-          <a class="more" href="#contact">FROM 13€</a><p style="text-align:center;color:#e5c16b;font-size:13px;line-height:1.5;margin-top:10px;">Minimum rental: 7 days</p>
+          <a class="more" href="#contact">FROM 13€</a>
         </article>
 
 <article class="card">
@@ -283,7 +283,7 @@
 <div class="spec"><span class="ico">👥</span>9 SEATS</div>
 <div class="spec"><span class="ico">⚙</span>MANUAL</div>
 <div class="spec"><span class="ico">⛽</span>DIESEL</div>
-<a class="more" href="#contact">FROM 70€</a><p style="text-align:center;color:#e5c16b;font-size:13px;line-height:1.5;margin-top:10px;">Minimum rental: 1 day</p>
+<a class="more" href="#contact">FROM 70€</a>
 </article>
 </div>
 
@@ -329,7 +329,7 @@ We usually reply to calls and messages within approximately 5 minutes.
         <h2 style="font-size:15px;letter-spacing:1px;color:#e5c16b;margin:0 0 8px;">SEASONAL PRICING</h2>
         <p style="font-size:14px;line-height:1.6;margin:0;">The listed rental prices are indicative and may vary depending on the rental period. Special seasonal rates apply during Easter, Christmas and the summer season.</p>
         <p style="font-size:14px;line-height:1.6;margin:6px 0 0;"><a href="#contact" style="color:#e5c16b;">Contact us</a> for the best available offer for your preferred dates.</p>
-      <p style="color:#e5c16b;font-size:13px;line-height:1.6;margin-top:10px;">Minimum rental periods: Ford Ka, Renault Twingo, Toyota Yaris — 7 days; Nissan Juke, Nissan Qashqai — 5 days; Opel Vivaro — 1 day.</p><p style="color:#e5c16b;font-size:13px;line-height:1.6;margin-top:8px;font-weight:600;">For single-day rentals, the rental price differs.</p></aside>
+      <p style="color:#e5c16b;font-size:13px;line-height:1.6;margin-top:8px;font-weight:600;">For single-day rentals, the rental price differs.</p></aside>
 
       <section id="pickup-services" aria-labelledby="pickup-title" style="margin:22px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#101010;color:#ddd;">
         <h2 id="pickup-title" style="text-align:center;color:#e5c16b;font-size:18px;letter-spacing:1px;margin:0 0 16px;">PICKUP &amp; RETURN SERVICES</h2>
@@ -382,12 +382,10 @@ SKARLIOS Rent A Car offers car rental services in Serres with safe and reliable 
   <script>
   (()=>{const f=document.getElementById('rental-quote'),s=f.elements.start,e=f.elements.end;
   const d=new Date();const today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const minimums={"Nissan Qashqai":5,"Nissan Juke":5,"Ford Ka":7,"Toyota Yaris":7,"Renault Twingo":7,"Opel Vivaro":1},car=f.elements.car,note=document.getElementById('minimum-rental-note');
-  const phrases={"Nissan Qashqai":"Minimum rental: 5 days","Nissan Juke":"Minimum rental: 5 days","Ford Ka":"Minimum rental: 7 days","Toyota Yaris":"Minimum rental: 7 days","Renault Twingo":"Minimum rental: 7 days","Opel Vivaro":"Minimum rental: 1 day"};
   s.min=today;
-  function refreshMinimum(){const n=minimums[car.value]||1;const date=new Date((s.value||today)+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+n);e.min=date.toISOString().slice(0,10);if(e.value&&e.value<e.min)e.value='';note.textContent=phrases[car.value]||"Select a vehicle to see the minimum rental period.";}
-  car.addEventListener('change',refreshMinimum);s.addEventListener('change',refreshMinimum);refreshMinimum();
-  f.addEventListener('submit',ev=>{ev.preventDefault();refreshMinimum();if(!f.reportValidity()||e.value<e.min)return;
+  function refreshDates(){const date=new Date((s.value||today)+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+1);e.min=date.toISOString().slice(0,10);if(e.value&&e.value<e.min)e.value='';}
+  s.addEventListener('change',refreshDates);refreshDates();
+  f.addEventListener('submit',ev=>{ev.preventDefault();refreshDates();if(!f.reportValidity()||e.value<e.min)return;
   const msg=["Hello, I would like a rental quote.","Vehicle: "+f.elements.car.value,"Pickup: "+s.value,"Return: "+e.value,"Pickup location: "+f.elements.place.value].join('\n');
   window.location.href='https://wa.me/306942885829?text='+encodeURIComponent(msg);});
   })();
