@@ -122,6 +122,58 @@
     .quick-actions a:focus-visible,.quote-submit:focus-visible,.floating-wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
     @media(max-width:700px){.quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-choice a{padding:12px 6px}.quick-choice strong{font-size:15px}.quick-actions{padding:0 0 24px}.quote-panel{padding:14px}.floating-wa{width:52px;height:52px;right:12px}}
     @media(max-width:380px){.quote-grid{grid-template-columns:1fr}}
+
+/* Mobile-only layout; original hero background and desktop styling retained */
+.mobile-menu,.mobile-contact-bar{display:none}
+@media(max-width:900px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .page{width:100%;overflow-x:clip}
+ section{padding-left:14px;padding-right:14px}
+ .hero{min-height:0;padding:14px 14px 20px}
+ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px 0 0;gap:12px}
+ .brand{width:min(290px,calc(100% - 64px));max-width:100%;min-width:0}
+ .mobile-menu{display:block;background:#111;border:1px solid var(--border);color:var(--gold2);border-radius:8px;width:46px;height:46px;font-size:26px;cursor:pointer}
+ header nav{display:none;width:100%;padding:8px 0;background:rgba(0,0,0,.92);border:1px solid var(--border);border-radius:8px;gap:0}
+ header nav.mobile-open{display:flex;flex-direction:column}
+ header nav a{padding:14px 12px;font-size:13px;line-height:1.4}
+ header nav a:after{display:none}
+ .quick-actions{margin:18px auto 0;padding:0}
+ .quick-choice{gap:8px}
+ .quick-choice a{padding:14px 8px;min-width:0}
+ .quick-choice strong{font-size:clamp(14px,3.8vw,19px)}
+ .quick-choice span{font-size:12px;line-height:1.5}
+ .quote-panel{padding:16px 12px}
+ .quote-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .quote-grid label{font-size:12px;line-height:1.4}
+ .quote-grid input,.quote-grid select{font-size:16px;min-height:46px}
+ .quote-submit{width:100%;min-height:48px;line-height:1.4}
+ .title{font-size:clamp(23px,6vw,34px);letter-spacing:1px;overflow-wrap:anywhere}
+ .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+ .card{min-height:0;padding:18px 16px}
+ .car-img{height:190px}
+ .car-img img{height:185px;max-width:100%}
+ .more{min-height:46px;width:100%;max-width:250px}
+ .contact-wrap{grid-template-columns:minmax(0,1fr);padding:16px 12px;gap:16px}
+ .contact-wrap>*{min-width:0}
+ .phone-row{gap:10px}
+ .phone-number{font-size:clamp(17px,5.4vw,28px);letter-spacing:0;overflow-wrap:anywhere}
+ .round{width:48px;height:48px}
+ .action-row{flex-wrap:wrap;gap:7px;margin:0 0 20px}
+ .action{padding:12px 9px;font-size:12px;min-height:44px}
+ .contact-wrap [style*="88px"]{margin-left:0!important}
+ .address-row{font-size:18px;gap:12px}
+ .map{min-height:280px;height:300px}
+ .map-note{font-size:13px;max-width:calc(100% - 16px);padding:10px;gap:8px}
+ .tap{font-size:30px}
+ .features{padding:20px 14px;gap:20px}
+ .feature{grid-template-columns:48px minmax(0,1fr);gap:12px}
+ .floating-wa{display:none}
+ .mobile-contact-bar{position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));bottom:0;left:0;right:0;z-index:110;background:#101010;border-top:1px solid var(--border);padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0008}
+ .mobile-contact-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;font-size:10px;font-weight:700;color:var(--gold2);text-align:center}
+ .mobile-contact-bar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .mobile-contact-bar a:nth-child(2){color:#25d366}
+}
+@media(max-width:480px){.quote-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -136,7 +188,7 @@
           🇬🇷 <a href="index.html" style="color:white;font-size:12px;font-weight:700;">GR</a><span style="color:#aaa;">|</span>🇬🇧 <a href="index-en.html" style="color:white;font-size:12px;font-weight:700;">EN</a>
         </div>
 
-        <nav>
+        <button class="mobile-menu" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">☰</button><nav id="main-nav">
           <a class="active" href="#home">HOME</a>
           <a href="#fleet">CARS FOR RENT</a>
           <a href="https://skarlios-cars.car.gr/cars/" target="_blank" rel="noopener noreferrer">CARS FOR SALE</a>
@@ -172,7 +224,7 @@
       <div class="cards">
         <article class="card">
           <h3>NISSAN QASHQAI</h3>
-          <div class="car-img"><img src="qashqai.png" alt="Nissan Qashqai 2016"></div>
+          <div class="car-img"><img loading="lazy" decoding="async" src="qashqai.png" alt="Nissan Qashqai 2016"></div>
           <div class="spec"><span class="ico">⛽</span>1.200cc</div>
           <div class="spec"><span class="ico">⚙</span>AUTOMATIC</div>
           <div class="spec"><span class="ico">⛽</span>PETROL</div>
@@ -182,7 +234,7 @@
 
         <article class="card">
           <h3>NISSAN JUKE</h3>
-          <div class="car-img"><img src="juke.png" alt="Nissan Juke 2016"></div>
+          <div class="car-img"><img loading="lazy" decoding="async" src="juke.png" alt="Nissan Juke 2016"></div>
           <div class="spec"><span class="ico">⛽</span>1.600cc</div>
           <div class="spec"><span class="ico">⚙</span>MANUAL</div>
           <div class="spec"><span class="ico">⛽</span>DIESEL</div>
@@ -194,7 +246,7 @@
 
 <article class="card">
           <h3>FORD KA</h3>
-          <div class="car-img"><img src="ford.png" alt="Ford Ka"></div>
+          <div class="car-img"><img loading="lazy" decoding="async" src="ford.png" alt="Ford Ka"></div>
           <div class="spec"><span class="ico">⛽</span>1.200cc</div>
           <div class="spec"><span class="ico">⚙</span>MANUAL</div>
           <div class="spec"><span class="ico">⛽</span>PETROL</div>
@@ -203,7 +255,7 @@
 
 <article class="card">
           <h3>TOYOTA YARIS</h3>
-          <div class="car-img"><img src="yarissilver.png" alt="Toyota Yaris"></div>
+          <div class="car-img"><img loading="lazy" decoding="async" src="yarissilver.png" alt="Toyota Yaris"></div>
           <div class="spec"><span class="ico">⛽</span>1.500cc</div>
           <div class="spec"><span class="ico">⚙</span>AUTOMATIC</div>
           <div class="spec"><span class="ico">⚡</span>HYBRID</div>
@@ -218,7 +270,7 @@
 
 <article class="card">
           <h3>RENAULT TWINGO</h3>
-          <div class="car-img"><img src="TWIGO.png" alt="Renault Twingo"></div>
+          <div class="car-img"><img loading="lazy" decoding="async" src="TWIGO.png" alt="Renault Twingo"></div>
           <div class="spec"><span class="ico">⛽</span>900cc</div>
           <div class="spec"><span class="ico">⚙</span>MANUAL</div>
           <div class="spec"><span class="ico">⛽</span>PETROL</div>
@@ -227,7 +279,7 @@
 
 <article class="card">
 <h3>OPEL VIVARO 9 SEATS</h3>
-<div class="car-img"><img src="vivaro.png" alt="Opel Vivaro"></div>
+<div class="car-img"><img loading="lazy" decoding="async" src="vivaro.png" alt="Opel Vivaro"></div>
 <div class="spec"><span class="ico">👥</span>9 SEATS</div>
 <div class="spec"><span class="ico">⚙</span>MANUAL</div>
 <div class="spec"><span class="ico">⛽</span>DIESEL</div>
@@ -267,7 +319,7 @@ We usually reply to calls and messages within approximately 5 minutes.
         </div>
 
         <div class="map">
-          <iframe src="https://www.google.com/maps?q=SCARLIOS+AUTO+Νέα+Ζίχνη+Σερρών&output=embed"></iframe>
+          <iframe loading="lazy" src="https://www.google.com/maps?q=SCARLIOS+AUTO+Νέα+Ζίχνη+Σερρών&output=embed"></iframe>
           <div class="map-note"><div class="tap">☝</div><div>Tap map to open navigation on your phone</div></div>
         </div>
       </div>
@@ -337,5 +389,5 @@ SKARLIOS Rent A Car offers car rental services in Serres with safe and reliable 
   window.location.href='https://wa.me/306942885829?text='+encodeURIComponent(msg);});
   })();
   </script>
-</body>
+<div class="mobile-contact-bar" aria-label="Quick contact"><a href="tel:+306942885829" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 2-2 2-4 2C9 20 4 15 3 7c0-2 0-4 2-4Z"/></svg>CALL</a><a href="https://wa.me/306942885829" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 7.5c-2 2 3 8 6 8.5l2-2-3-1.5-1 1c-1.5-.7-2.5-1.7-3-3l1-1-1.5-3Z"/></svg>WHATSAPP</a><a href="https://maps.google.com/?q=SCARLIOS+AUTO+Νέα+Ζίχνη+Σερρών" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>MAP</a><a href="https://skarlios-cars.car.gr/cars/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 2-6h10l2 6M3 11h18v7H3zM5 18v2m14-2v2M6 14h2m8 0h2"/></svg>SALES</a></div><script>(()=>{const b=document.querySelector('.mobile-menu'),n=document.getElementById('main-nav');b.addEventListener('click',()=>{b.setAttribute('aria-expanded',String(n.classList.toggle('mobile-open')))});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('mobile-open');b.setAttribute('aria-expanded','false')}));})();</script></body>
 </html>
