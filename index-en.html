@@ -106,7 +106,23 @@
     @media(max-width:900px){
       header{padding:22px;display:block}.brand{max-width:none;width:340px}nav{gap:18px;flex-wrap:wrap;padding-top:24px}.hero{min-height:720px}.hero-cars{max-width:110%;width:760px;right:-90px;bottom:65px}.cards{grid-template-columns:1fr}.contact-wrap{grid-template-columns:1fr}.features{grid-template-columns:1fr}.feature:after{display:none}.phone-number{font-size:28px}.action-row,.map-btn{margin-left:0}.title{font-size:34px}
     }
-  </style>
+  
+    .quick-actions{position:relative;z-index:2;max-width:1080px;margin:24px auto 0;padding:0 12px 24px}
+    .quick-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+    .quick-choice a,.quote-panel{background:rgba(10,10,10,.88);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+    .quick-choice strong,.quote-panel h2{display:block;color:var(--gold2);font-size:19px;margin-bottom:8px}
+    .quick-choice span{font-size:14px;color:#ddd}
+    .quote-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:left;margin:16px 0}
+    .quote-grid label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#ddd;min-width:0}
+    .quote-grid input,.quote-grid select{width:100%;min-width:0;background:#181818;color:#fff;color-scheme:dark;border:1px solid #756039;border-radius:6px;padding:11px 8px;font:inherit}
+    .quote-submit{border:0;border-radius:7px;background:linear-gradient(135deg,#b98422,#f5d168);color:#17120a;font:700 14px Montserrat,sans-serif;padding:13px 22px;cursor:pointer}
+    .quote-note{font-size:12px;color:#ccc;margin-top:10px;line-height:1.5}
+    .floating-wa{position:fixed;right:18px;bottom:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:100;width:58px;height:58px;border-radius:50%;background:#25d366;color:#092b17;display:grid;place-items:center;box-shadow:0 4px 20px #0009;border:2px solid #fff}
+    .floating-wa svg{width:32px;height:32px}
+    .quick-actions a:focus-visible,.quote-submit:focus-visible,.floating-wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    @media(max-width:700px){.quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-choice a{padding:12px 6px}.quick-choice strong{font-size:15px}.quick-actions{padding:0 0 24px}.quote-panel{padding:14px}.floating-wa{width:52px;height:52px;right:12px}}
+    @media(max-width:380px){.quote-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <main class="page">
@@ -129,6 +145,24 @@
           <a href="#contact">CONTACT</a>
         </nav>
       </header>
+      <div class="quick-actions">
+        <div class="quick-choice">
+          <a href="#fleet"><strong>CAR RENTALS</strong><span>Cars from €10 · View fleet</span></a>
+          <a href="https://skarlios-cars.car.gr/cars/" target="_blank" rel="noopener noreferrer"><strong>CAR SALES</strong><span>View our listings on Car.gr ↗</span></a>
+        </div>
+        <form class="quote-panel" id="rental-quote">
+          <h2>FIND YOUR RENTAL CAR</h2>
+          <div class="quote-grid">
+            <label>Vehicle<select name="car" required><option value="">Select</option><option>Nissan Qashqai</option><option>Nissan Juke</option><option>Ford Ka</option><option>Toyota Yaris</option><option>Renault Twingo</option><option>Opel Vivaro</option></select></label>
+            <label>Pickup date<input type="date" name="start" required></label>
+            <label>Return date<input type="date" name="end" required></label>
+            <label>Pickup location<select name="place" required><option>Nea Zichni, Serres</option><option>Thessaloniki Macedonia Airport</option><option>Kavala Port</option></select></label>
+          </div>
+          <button type="submit" class="quote-submit">REQUEST A QUOTE VIA WHATSAPP</button>
+          <p class="quote-note">Quote request, not a confirmed booking. Final price and availability are confirmed upon contact.</p>
+        </form>
+      </div>
+
 
     </section>
 
@@ -291,5 +325,17 @@ SKARLIOS Rent A Car offers car rental services in Serres with safe and reliable 
       <p>© 2024 sCARlios Rent a Car. All rights reserved.</p>
     </footer>
   </main>
+
+  <a class="floating-wa" href="https://wa.me/306942885829" target="_blank" rel="noopener noreferrer" aria-label="Contact via WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 7.5c-2 2 3 8 6 8.5l2-2-3-1.5-1 1c-1.5-.7-2.5-1.7-3-3l1-1-1.5-3Z"/></svg></a>
+  <script>
+  (()=>{const f=document.getElementById('rental-quote'),s=f.elements.start,e=f.elements.end;
+  const d=new Date();const today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  s.min=today;e.min=today;
+  s.addEventListener('change',()=>{e.min=s.value||today;if(e.value&&e.value<e.min)e.value='';});
+  f.addEventListener('submit',ev=>{ev.preventDefault();if(!f.reportValidity()||e.value<s.value)return;
+  const msg=["Hello, I would like a rental quote.","Vehicle: "+f.elements.car.value,"Pickup: "+s.value,"Return: "+e.value,"Pickup location: "+f.elements.place.value].join('\n');
+  window.location.href='https://wa.me/306942885829?text='+encodeURIComponent(msg);});
+  })();
+  </script>
 </body>
 </html>
